@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary SEO Meta Tags -->
+    <title>Savar Paradise Tours & Travels | Explore Bangladesh With Us</title>
+    <meta name="description" content="Savar Paradise Tours & Travels — Your trusted travel agency in Savar, Dhaka. Explore Cox's Bazar, Sajek Valley, Bandarban, Sylhet, Sreemangal, Sundarbans & Saint Martin with premium packages." />
+    <meta name="keywords" content="Savar Paradise Tours, Bangladesh Travel Agency, Savar tour packages, Cox's Bazar tour, Sajek Valley tour, Bandarban trekking, Sylhet Ratargul, Sundarbans cruise" />
+    <meta name="author" content="Savar Paradise Tours & Travels" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0b7a4b" />
+
+    <!-- Favicon & Open Graph / Facebook -->
+    <link rel="icon" type="image/png" href="images/logo.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://savarparadise.com/" />
+    <meta property="og:title" content="Savar Paradise Tours & Travels | Discover. Explore. Experience." />
+    <meta property="og:description" content="Premium, safe, and organized group & family tour packages across Bangladesh from Savar, Dhaka." />
+    <meta property="og:image" content="images/logo.png" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Savar Paradise Tours & Travels" />
+    <meta name="twitter:description" content="Discover Bangladesh with curated tour packages, transparent pricing, and unforgettable memories." />
+    <meta name="twitter:image" content="images/logo.png" />
+
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+    <!-- 1. Preloader -->
+    <div id="preloader">
+        <div class="loader-spinner"></div>
+        <div class="loader-text">SAVAR PARADISE</div>
+    </div>
+
+    <!-- 2. Sticky Navigation Header -->
+    <header class="site-header" id="site-header">
+        <div class="container nav-container">
+            <!-- Brand Logo & Name -->
+            <a href="#home" class="brand-logo-wrap" aria-label="Savar Paradise Home">
+                <img src="images/logo.png" alt="Savar Paradise Tours & Travels Logo" class="brand-logo" />
+                <div class="brand-text-wrap">
+                    <span class="brand-name">SAVAR PARADISE</span>
+                    <span class="brand-sub">TOURS &amp; TRAVELS</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Menu -->
+            <nav class="nav-menu" id="nav-menu" aria-label="Primary Navigation">
+                <a href="#home" class="nav-link active" data-i18n="navHome">Home</a>
+                <a href="#tours-section" class="nav-link" data-i18n="navTours">Tours</a>
+                <a href="#upcoming-section" class="nav-link" data-i18n="navUpcoming">Upcoming Tours</a>
+                <a href="#gallery-section" class="nav-link" data-i18n="navGallery">Gallery</a>
+                <a href="#about-section" class="nav-link" data-i18n="navAbout">About Us</a>
+                <a href="#contact-section" class="nav-link" data-i18n="navContact">Contact</a>
+            </nav>
+
+            <!-- Navigation Actions -->
+            <div class="nav-actions">
+                <!-- Language Toggle Button -->
+                <button type="button" class="lang-toggle-btn" id="lang-toggle-btn" aria-label="Toggle Language EN/BN">
+                    <span class="lang-flag">🇧🇩</span>
+                    <span>বাংলা</span>
+                </button>
+
+                <!-- Book Now Header CTA -->
+                <a href="#contact-section" class="btn-header-book">
+                    <i class="fas fa-ticket-alt"></i>
+                    <span data-i18n="navBookNow">Book Now</span>
+                </a>
+
+                <!-- Mobile Hamburger Toggle -->
+                <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer Overlay & Menu -->
+    <div class="mobile-drawer-overlay" id="mobile-drawer-overlay"></div>
+    <div class="mobile-drawer" id="mobile-drawer">
+        <nav class="mobile-nav-links">
+            <a href="#home" class="nav-link" data-i18n="navHome">Home</a>
+            <a href="#tours-section" class="nav-link" data-i18n="navTours">Tours</a>
+            <a href="#upcoming-section" class="nav-link" data-i18n="navUpcoming">Upcoming Tours</a>
+            <a href="#gallery-section" class="nav-link" data-i18n="navGallery">Gallery</a>
+            <a href="#about-section" class="nav-link" data-i18n="navAbout">About Us</a>
+            <a href="#contact-section" class="nav-link" data-i18n="navContact">Contact</a>
+        </nav>
+        <div class="mobile-drawer-actions">
+            <a href="#contact-section" class="btn btn-primary" style="width: 100%;">
+                <i class="fas fa-ticket-alt"></i>
+                <span data-i18n="navBookNow">Book Now</span>
+            </a>
+            <a href="tel:01855986111" class="btn btn-outline-primary" style="width: 100%;">
+                <i class="fas fa-phone-alt"></i>
+                <span>Call 01855-986111</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main>
+        
+        <!-- 3. Hero Section -->
+        <section class="hero-section" id="home">
+            <div class="hero-overlay"></div>
+            <div class="container hero-content">
+                <div class="hero-badge">
+                    <span class="hero-badge-dot"></span>
+                    <span>SAVAR'S PREMIER TRAVEL AGENCY</span>
+                </div>
+                <h1 class="hero-title">SAVAR <span>PARADISE</span></h1>
+                <div class="hero-subtitle" data-i18n="heroSubtitle">TOURS &amp; TRAVELS</div>
+                <p class="hero-tagline" data-i18n="heroTagline">"Discover. Explore. Experience."</p>
+                <p class="hero-desc" data-i18n="heroDesc">
+                    Embark on extraordinary adventures across Bangladesh. Professional tour management, transparent pricing, and unforgettable memories.
+                </p>
+
+                <!-- Hero Action Buttons -->
+                <div class="hero-cta-group">
+                    <a href="#tours-section" class="btn btn-primary">
+                        <i class="fas fa-compass"></i>
+                        <span data-i18n="heroExploreBtn">Explore Tours</span>
+                    </a>
+                    <a href="#contact-section" class="btn btn-secondary">
+                        <i class="fas fa-paper-plane"></i>
+                        <span data-i18n="heroContactBtn">Contact Us</span>
+                    </a>
+                </div>
+
+                <!-- Hero Quick Search Box -->
+                <div class="hero-search-wrap">
+                    <i class="fas fa-search" style="color: var(--primary); font-size: 1.2rem; margin-left: 6px;"></i>
+                    <input type="text" id="hero-search-input" class="hero-search-input" placeholder="Search tours (e.g. Cox's Bazar, Sajek, Hill, 1299)..." data-i18n="searchPlaceholder" />
+                    <button type="button" id="hero-search-btn" class="hero-search-btn">
+                        <span>Search Tours</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Statistics Banner -->
+        <section class="container stats-banner" aria-label="Agency Statistics">
+            <div class="stats-grid" id="stats-grid">
+                <!-- Populated dynamically from data.js -->
+            </div>
+        </section>
+
+        <!-- 5. Featured Tours Section -->
+        <section class="section section-bg-alt" id="featured-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge"><i class="fas fa-crown"></i> Handpicked</span>
+                    <h2 class="section-title" data-i18n="featuredTitle">Featured Tour Packages</h2>
+                    <p class="section-subtitle" data-i18n="featuredSubtitle">
+                        Handpicked premium travel experiences designed for your relaxation and adventure.
+                    </p>
+                </div>
+                <div class="tours-grid" id="featured-tours-container">
+                    <!-- Populated dynamically from data.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. All Tours & Interactive Filter Hub -->
+        <section class="section" id="tours-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge"><i class="fas fa-map-marked-alt"></i> Destinations</span>
+                    <h2 class="section-title" data-i18n="allToursTitle">All Tour Packages</h2>
+                    <p class="section-subtitle" data-i18n="allToursSubtitle">
+                        Browse our complete catalog of scheduled and customized holiday trips.
+                    </p>
+                </div>
+
+                <!-- Interactive Filter & Search Hub -->
+                <div class="tours-control-hub">
+                    <!-- Instant Live Search -->
+                    <div class="search-bar-row">
+                        <i class="fas fa-search search-icon-left"></i>
+                        <input type="text" id="tours-search-input" class="search-input-main" placeholder="Search by destination, package name, category, or budget..." data-i18n="searchPlaceholder" />
+                        <button type="button" id="search-clear-btn" class="search-clear-btn" aria-label="Clear Search">
+                            <i class="fas fa-times-circle"></i>
+                        </button>
+                    </div>
+
+                    <!-- Category Pills -->
+                    <div class="category-pills-wrap" id="category-pills-container">
+                        <!-- Populated dynamically from data.js -->
+                    </div>
+
+                    <!-- Secondary Controls (Destination + Sort + Count) -->
+                    <div class="filter-dropdowns-row">
+                        <div class="filter-group">
+                            <label for="destination-select" style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted);">
+                                <i class="fas fa-map-marker-alt" style="color: var(--primary);"></i> <span data-i18n="filterDestination">Destination</span>:
+                            </label>
+                            <select id="destination-select" class="filter-select">
+                                <!-- Populated dynamically -->
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="sort-select" style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted);">
+                                <i class="fas fa-sort-amount-down" style="color: var(--primary);"></i> <span data-i18n="filterSort">Sort By</span>:
+                            </label>
+                            <select id="sort-select" class="filter-select">
+                                <option value="newest" data-i18n="sortNewest">Newest Tours</option>
+                                <option value="price-low" data-i18n="sortPriceLow">Price: Low to High</option>
+                                <option value="price-high" data-i18n="sortPriceHigh">Price: High to Low</option>
+                                <option value="date" data-i18n="sortDate">Date: Nearest First</option>
+                                <option value="popular" data-i18n="sortPopular">Most Popular</option>
+                            </select>
+                        </div>
+
+                        <div class="results-count-badge" id="results-count-badge">
+                            Found: 8 Tours
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tours Cards Grid -->
+                <div class="tours-grid" id="all-tours-container">
+                    <!-- Populated dynamically from data.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Upcoming Tours Spotlight & Live Countdowns -->
+        <section class="section section-dark" id="upcoming-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge"><i class="far fa-clock"></i> Limited Departure</span>
+                    <h2 class="section-title" data-i18n="upcomingTitle">Upcoming Tours &amp; Departure Countdowns</h2>
+                    <p class="section-subtitle" data-i18n="upcomingSubtitle">
+                        Reserve your seat early before packages sell out!
+                    </p>
+                </div>
+
+                <div class="upcoming-grid" id="upcoming-tours-container">
+                    <!-- Populated dynamically with live countdown clocks from data.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Photo Gallery & Lightbox Section -->
+        <section class="section" id="gallery-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge"><i class="fas fa-camera-retro"></i> Visual Journey</span>
+                    <h2 class="section-title" data-i18n="galleryTitle">Tour Moments &amp; Photo Album</h2>
+                    <p class="section-subtitle" data-i18n="gallerySubtitle">
+                        Real memories captured from our happy traveler groups across Bangladesh.
+                    </p>
+                </div>
+
+                <!-- Gallery Destination Filter Tabs -->
+                <div class="gallery-filter-tabs" id="gallery-filter-tabs">
+                    <!-- Populated dynamically -->
+                </div>
+
+                <!-- Masonry Image Grid -->
+                <div class="gallery-grid" id="gallery-container">
+                    <!-- Populated dynamically from data.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. About Us & Core Values Section -->
+        <section class="section section-bg-alt" id="about-section">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-text-col">
+                        <span class="section-badge" style="align-self: flex-start;"><i class="fas fa-heart"></i> About Agency</span>
+                        <h2 class="section-title" style="text-align: left;" data-i18n="aboutTitle">About Savar Paradise</h2>
+                        <p style="font-size: 1.05rem; line-height: 1.8; color: var(--text-main);">
+                            <strong>Savar Paradise Tours &amp; Travels</strong> is a premier tour operator based in Savar, Dhaka, dedicated to crafting authentic, safe, and exhilarating travel experiences across Bangladesh.
+                        </p>
+                        <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.7;">
+                            From the cloud-kissed peaks of Sajek Valley to the coral beaches of Saint Martin and the tranquil mangrove waterways of the Sundarbans, we provide transparent budget tours, certified guides, and 24/7 client care.
+                        </p>
+
+                        <!-- Core Values Grid -->
+                        <div class="about-values-grid" id="about-values-grid">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Right Column Banner Graphic / Info Card -->
+                    <div style="background: var(--dark); border-radius: var(--radius-xl); padding: 2.5rem; color: #ffffff; box-shadow: var(--shadow-xl); border: 1px solid var(--dark-muted);">
+                        <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 1.5rem;">
+                            <img src="images/logo.png" alt="Savar Paradise Logo" style="height: 60px; width: 60px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(16, 185, 129, 0.3); box-shadow: 0 4px 15px rgba(0,0,0,0.4);" />
+                            <div>
+                                <div style="font-family: var(--font-heading); font-size: 1.3rem; font-weight: 800; color: #ffffff; line-height: 1.1;">SAVAR PARADISE</div>
+                                <div style="font-family: var(--font-heading); font-size: 0.68rem; font-weight: 700; color: var(--secondary-light); letter-spacing: 3px; text-transform: uppercase;">TOURS &amp; TRAVELS</div>
+                            </div>
+                        </div>
+                        <h3 style="color: #ffffff; font-size: 1.5rem; margin-bottom: 1rem;">Why Travel With Savar Paradise?</h3>
+                        <ul style="display: flex; flex-direction: column; gap: 1rem; font-size: 0.95rem;">
+                            <li style="display: flex; gap: 10px; align-items: flex-start;">
+                                <i class="fas fa-check-circle" style="color: var(--primary-light); margin-top: 4px;"></i>
+                                <span><strong>Verified Accommodations:</strong> Pre-screened hotels &amp; scenic eco-resorts.</span>
+                            </li>
+                            <li style="display: flex; gap: 10px; align-items: flex-start;">
+                                <i class="fas fa-check-circle" style="color: var(--primary-light); margin-top: 4px;"></i>
+                                <span><strong>Safe Transport:</strong> Modern AC tourist coaches and experienced highway drivers.</span>
+                            </li>
+                            <li style="display: flex; gap: 10px; align-items: flex-start;">
+                                <i class="fas fa-check-circle" style="color: var(--primary-light); margin-top: 4px;"></i>
+                                <span><strong>Non-Commercial Vibe:</strong> Dedicated tour managers who treat you like family.</span>
+                            </li>
+                            <li style="display: flex; gap: 10px; align-items: flex-start;">
+                                <i class="fas fa-check-circle" style="color: var(--primary-light); margin-top: 4px;"></i>
+                                <span><strong>Zero Hidden Charges:</strong> Complete transparency in meal plans and entry tickets.</span>
+                            </li>
+                        </ul>
+                        <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, 0.15); display: flex; align-items: center; justify-content: space-between;">
+                            <div>
+                                <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-light);">Direct Helpline</div>
+                                <div style="font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; color: var(--accent);">01855-986111</div>
+                            </div>
+                            <a href="#contact-section" class="btn btn-primary" style="padding: 8px 18px; font-size: 0.85rem;">Contact Team</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. Contact & Booking Section -->
+        <section class="section" id="contact-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge"><i class="fas fa-headset"></i> Connect With Us</span>
+                    <h2 class="section-title" data-i18n="contactTitle">Get In Touch &amp; Book</h2>
+                    <p class="section-subtitle" data-i18n="contactSubtitle">
+                        Ready to plan your next escape? Reach out to our friendly travel team anytime.
+                    </p>
+                </div>
+
+                <div class="contact-wrapper">
+                    <!-- Left: Agency Information Cards -->
+                    <div class="contact-info-cards">
+                        <div class="contact-info-card">
+                            <div class="contact-icon-bubble">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <div class="contact-info-label" data-i18n="contactOffice">Our Savar Office</div>
+                                <div class="contact-info-value" id="contact-address-display">
+                                    <a href="https://www.google.com/maps/place/Bangladesh+Paradise+Tours+%26+Travels/@23.8517286,90.2590041,65m/data=!3m2!1e3!5s0x3755ebd399c90bf5:0x83cafca7e98bc57e!4m14!1m7!3m6!1s0x3755ebd3a31fc6e1:0xe55aca4d05ef4fa2!2sSavar+New+Market!8m2!3d23.8506918!4d90.259203!16s%2Fg%2F1hd_v9m3t!3m5!1s0x3755eb00487beb8b:0x52c7f4b8f981df86!8m2!3d23.8519028!4d90.2591577!16s%2Fg%2F11zktb7ycc?entry=ttu&g_ep=EgoyMDI2MDgxOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none; display: flex; flex-direction: column; gap: 4px;">
+                                        <span>Savar City Centre (Level 4), Savar Bus Stand, Dhaka - 1340</span>
+                                        <span style="font-size: 0.8rem; color: var(--primary); font-weight: 700;"><i class="fas fa-directions"></i> View Exact Location on Google Maps &rarr;</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-card">
+                            <div class="contact-icon-bubble">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <div class="contact-info-label" data-i18n="contactPhone">Call Us Anytime</div>
+                                <div class="contact-info-value">
+                                    <a href="tel:01855986111" id="contact-phone-display" style="color: var(--primary); font-weight: 700;">+880 1855-986111</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-card">
+                            <div class="contact-icon-bubble" style="background: #e7fbf0; color: #25d366;">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <div class="contact-info-label" data-i18n="contactWhatsApp">WhatsApp Support</div>
+                                <div class="contact-info-value">
+                                    <a href="https://wa.me/8801855986111" target="_blank" rel="noopener noreferrer" style="color: #25d366; font-weight: 700;">Chat on WhatsApp (24/7)</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-card">
+                            <div class="contact-icon-bubble" style="background: var(--ocean-soft); color: var(--ocean);">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <div class="contact-info-label" data-i18n="contactEmail">Email Inquiries</div>
+                                <div class="contact-info-value" id="contact-email-display">info@savarparadise.com</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Booking & Inquiry Form -->
+                    <div class="contact-form-card">
+                        <form id="tour-inquiry-form">
+                            <div class="form-grid">
+                                <div>
+                                    <label for="form-name" class="form-label" data-i18n="formName">Your Full Name *</label>
+                                    <input type="text" id="form-name" class="form-control" required placeholder="e.g. Tanvir Ahmed" />
+                                </div>
+                                <div>
+                                    <label for="form-phone" class="form-label" data-i18n="formPhone">Your Phone / WhatsApp *</label>
+                                    <input type="tel" id="form-phone" class="form-control" required placeholder="e.g. 017XXXXXXXX" />
+                                </div>
+                                <div>
+                                    <label for="form-tour-select" class="form-label" data-i18n="formTour">Select Tour Package</label>
+                                    <select id="form-tour-select" class="form-control">
+                                        <!-- Populated dynamically from data.js -->
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="form-persons" class="form-label" data-i18n="formPersons">Number of Travelers</label>
+                                    <input type="number" id="form-persons" class="form-control" min="1" max="50" value="2" />
+                                </div>
+                                <div class="form-group-full">
+                                    <label for="form-message" class="form-label" data-i18n="formMessage">Questions / Special Requests</label>
+                                    <textarea id="form-message" class="form-control" placeholder="Tell us if you have any questions or require couple room accommodation..."></textarea>
+                                </div>
+                                <div class="form-group-full">
+                                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px;">
+                                        <i class="fas fa-paper-plane"></i>
+                                        <span data-i18n="formSubmit">Send Booking Inquiry</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 11. Floating Quick Contact Speed-Dial (Call / WhatsApp / Messenger) -->
+    <aside class="floating-actions" aria-label="Quick Contact Actions">
+        <a href="https://wa.me/8801855986111" target="_blank" rel="noopener noreferrer" class="float-btn float-btn-whatsapp" id="float-whatsapp" aria-label="WhatsApp Us">
+            <i class="fab fa-whatsapp"></i>
+            <span class="float-tooltip">Chat on WhatsApp</span>
+        </a>
+        <a href="tel:01855986111" class="float-btn float-btn-call" id="float-call" aria-label="Direct Call">
+            <i class="fas fa-phone-alt"></i>
+            <span class="float-tooltip">Call 01855-986111</span>
+        </a>
+        <a href="https://m.me/#savarparadise" target="_blank" rel="noopener noreferrer" class="float-btn float-btn-messenger" id="float-messenger" aria-label="Facebook Messenger">
+            <i class="fab fa-facebook-messenger"></i>
+            <span class="float-tooltip">Messenger</span>
+        </a>
+    </aside>
+
+    <!-- 12. Tour Details Modal Container -->
+    <div class="modal-backdrop" id="tour-details-modal" role="dialog" aria-modal="true" aria-label="Tour Details Modal">
+        <div class="modal-card">
+            <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Close Tour Details">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="modal-dynamic-content">
+                <!-- Dynamically populated from app.js based on clicked tour -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 13. Fullscreen Photo Lightbox Container -->
+    <div class="lightbox-modal" id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Photo Lightbox">
+        <button type="button" class="lightbox-close" id="lightbox-close-btn" aria-label="Close Lightbox">
+            <i class="fas fa-times"></i>
+        </button>
+        <button type="button" class="lightbox-nav-btn lightbox-prev" id="lightbox-prev-btn" aria-label="Previous Photo">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button type="button" class="lightbox-nav-btn lightbox-next" id="lightbox-next-btn" aria-label="Next Photo">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <div class="lightbox-content-wrap">
+            <img src="" alt="" id="lightbox-img" class="lightbox-image" />
+            <div id="lightbox-caption" class="lightbox-caption"></div>
+            <div id="lightbox-counter" class="lightbox-counter"></div>
+        </div>
+    </div>
+
+    <!-- 14. Reusable Toast Notification Container -->
+    <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- 15. Site Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Col 1: Brand & Bio -->
+                <div>
+                    <a href="#home" class="footer-brand-wrap" aria-label="Savar Paradise">
+                        <img src="images/logo.png" alt="Savar Paradise Tours & Travels" class="footer-brand-logo" />
+                        <div class="footer-brand-text">
+                            <span class="footer-brand-name">SAVAR PARADISE</span>
+                            <span class="footer-brand-sub">TOURS &amp; TRAVELS</span>
+                        </div>
+                    </a>
+                    <p class="footer-about-text">
+                        Savar's trusted travel partner. Organizing safe, memorable, and budget-friendly group tours across Bangladesh since 2020.
+                    </p>
+                    <div class="footer-social-links">
+                        <a href="https://facebook.com/#savarparadise" target="_blank" rel="noopener noreferrer" class="social-icon-btn footer-social-link" data-platform="facebook" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://instagram.com/#savarparadise" target="_blank" rel="noopener noreferrer" class="social-icon-btn footer-social-link" data-platform="instagram" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://wa.me/8801855986111" target="_blank" rel="noopener noreferrer" class="social-icon-btn footer-social-link" data-platform="whatsapp" aria-label="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="https://youtube.com/#savarparadise" target="_blank" rel="noopener noreferrer" class="social-icon-btn footer-social-link" data-platform="youtube" aria-label="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="https://www.google.com/maps/place/Bangladesh+Paradise+Tours+%26+Travels/@23.8517286,90.2590041,65m/data=!3m2!1e3!5s0x3755ebd399c90bf5:0x83cafca7e98bc57e!4m14!1m7!3m6!1s0x3755ebd3a31fc6e1:0xe55aca4d05ef4fa2!2sSavar+New+Market!8m2!3d23.8506918!4d90.259203!16s%2Fg%2F1hd_v9m3t!3m5!1s0x3755eb00487beb8b:0x52c7f4b8f981df86!8m2!3d23.8519028!4d90.2591577!16s%2Fg%2F11zktb7ycc?entry=ttu&g_ep=EgoyMDI2MDgxOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="social-icon-btn footer-social-link" data-platform="googleMap" aria-label="Google Maps">
+                            <i class="fas fa-map-marked-alt"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Quick Links -->
+                <div>
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <div class="footer-links-list">
+                        <a href="#home" class="footer-link">Home</a>
+                        <a href="#tours-section" class="footer-link">All Tour Packages</a>
+                        <a href="#upcoming-section" class="footer-link">Upcoming Departures</a>
+                        <a href="#gallery-section" class="footer-link">Photo Gallery</a>
+                        <a href="#about-section" class="footer-link">About Agency</a>
+                    </div>
+                </div>
+
+                <!-- Col 3: Popular Destinations -->
+                <div>
+                    <h4 class="footer-heading">Top Destinations</h4>
+                    <div class="footer-links-list">
+                        <a href="#tours-section" class="footer-link" onclick="window.sptgApp.filterGallery('Cox\'s Bazar')">Cox's Bazar Sea Beach</a>
+                        <a href="#tours-section" class="footer-link" onclick="window.sptgApp.filterGallery('Sajek Valley')">Sajek Valley Clouds</a>
+                        <a href="#tours-section" class="footer-link" onclick="window.sptgApp.filterGallery('Bandarban')">Bandarban Nilgiri</a>
+                        <a href="#tours-section" class="footer-link" onclick="window.sptgApp.filterGallery('Sylhet')">Sylhet Swamp Forest</a>
+                        <a href="#tours-section" class="footer-link" onclick="window.sptgApp.filterGallery('Saint Martin')">Saint Martin Island</a>
+                    </div>
+                </div>
+
+                <!-- Col 4: Office & Booking Hotline -->
+                <div>
+                    <h4 class="footer-heading">Contact Office</h4>
+                    <p style="font-size: 0.9rem; margin-bottom: 0.75rem; line-height: 1.6;">
+                        <i class="fas fa-map-marker-alt" style="color: var(--primary-light); margin-right: 6px;"></i>
+                        <a href="https://www.google.com/maps/place/Bangladesh+Paradise+Tours+%26+Travels/@23.8517286,90.2590041,65m/data=!3m2!1e3!5s0x3755ebd399c90bf5:0x83cafca7e98bc57e!4m14!1m7!3m6!1s0x3755ebd3a31fc6e1:0xe55aca4d05ef4fa2!2sSavar+New+Market!8m2!3d23.8506918!4d90.259203!16s%2Fg%2F1hd_v9m3t!3m5!1s0x3755eb00487beb8b:0x52c7f4b8f981df86!8m2!3d23.8519028!4d90.2591577!16s%2Fg%2F11zktb7ycc?entry=ttu&g_ep=EgoyMDI2MDgxOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" style="color: rgba(255,255,255,0.9); text-decoration: none;">
+                            Savar City Centre (Level 4), Savar Bus Stand, Dhaka - 1340
+                        </a>
+                    </p>
+                    <p style="font-size: 0.9rem; margin-bottom: 0.75rem;">
+                        <i class="fas fa-phone-alt" style="color: var(--primary-light); margin-right: 6px;"></i>
+                        <a href="tel:01855986111" style="color: #ffffff; font-weight: 700;">01855-986111</a>
+                    </p>
+                    <p style="font-size: 0.9rem;">
+                        <i class="fas fa-clock" style="color: var(--primary-light); margin-right: 6px;"></i>
+                        Sat – Thu: 10:00 AM – 09:00 PM
+                    </p>
+                </div>
+            </div>
+
+            <!-- Footer Bottom Bar -->
+            <div class="footer-bottom" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+                <p>&copy; 2026 Savar Paradise Tours &amp; Travels. <span data-i18n="footerRights">All Rights Reserved.</span></p>
+                <a href="admin/login.html" class="admin-portal-link" style="color: rgba(255, 255, 255, 0.45); font-size: 0.8rem; display: inline-flex; align-items: center; gap: 6px; transition: color 0.2s ease;">
+                    <i class="fas fa-lock" style="font-size: 0.75rem;"></i>
+                    <span>Agency Admin Portal</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Core JavaScript Data, Storage & Application Engine -->
+    <script src="js/data.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

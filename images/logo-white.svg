@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 100" width="100%" height="100%">
+  <defs>
+    <linearGradient id="brandGradW" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#2dd4bf" />
+    </linearGradient>
+    <linearGradient id="sunGradW" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#f97316" />
+    </linearGradient>
+    <linearGradient id="waveGradW" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#2dd4bf" />
+    </linearGradient>
+  </defs>
+
+  <!-- Logo Icon Badge -->
+  <g transform="translate(10, 8)">
+    <circle cx="42" cy="42" r="40" fill="url(#brandGradW)" />
+    <circle cx="42" cy="42" r="37" fill="#0f172a" />
+    
+    <!-- Sun -->
+    <circle cx="42" cy="32" r="14" fill="url(#sunGradW)" />
+    
+    <!-- Mountain Peaks -->
+    <polygon points="20,58 35,36 50,58" fill="#10b981" opacity="0.9" />
+    <polygon points="34,58 48,30 64,58" fill="#047857" />
+    <polygon points="46,30 52,42 44,42" fill="#ffffff" opacity="0.9" />
+    
+    <!-- Ocean Waves -->
+    <path d="M12,56 Q27,51 42,56 T72,56 L72,66 Q57,61 42,66 T12,66 Z" fill="url(#waveGradW)" />
+    <path d="M10,63 Q26,59 42,63 T74,63 L74,72 Q58,68 42,72 T10,72 Z" fill="#38bdf8" opacity="0.8" />
+    
+    <!-- Palm Tree -->
+    <path d="M22,54 Q25,45 28,36" stroke="#2dd4bf" stroke-width="2.5" fill="none" stroke-linecap="round" />
+    <path d="M28,36 Q22,32 16,36 M28,36 Q30,30 36,32 M28,36 Q26,28 20,27 M28,36 Q34,26 38,27" stroke="#34d399" stroke-width="2" fill="none" stroke-linecap="round" />
+
+    <!-- Sparkle Star -->
+    <path d="M62,18 L64,24 L70,26 L64,28 L62,34 L60,28 L54,26 L60,24 Z" fill="#fbbf24" />
+  </g>
+
+  <!-- Typography (White & Light Teal) -->
+  <text x="108" y="46" font-family="'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="28" font-weight="800" fill="#ffffff" letter-spacing="1.5">SAVAR PARADISE</text>
+  <text x="110" y="70" font-family="'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#2dd4bf" letter-spacing="4.5">TOURS &amp; TRAVELS</text>
+
+  <!-- Accent underline -->
+  <rect x="108" y="78" width="160" height="3.5" rx="1.75" fill="url(#brandGradW)" />
+  <circle cx="278" cy="80" r="2.5" fill="#fbbf24" />
+  <circle cx="288" cy="80" r="2" fill="#38bdf8" />
+</svg>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login | Savar Paradise Tours &amp; Travels</title>
+    <link rel="icon" type="image/png" href="../images/logo.png" />
+    
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <!-- Login CSS -->
+    <link rel="stylesheet" href="css/login.css" />
+</head>
+<body>
+
+    <div class="login-card">
+        <div class="login-header">
+            <img src="../images/logo.png" alt="Savar Paradise Emblem" class="login-logo" />
+            <h1 class="login-title">SAVAR PARADISE</h1>
+            <div class="login-subtitle">Content Management System</div>
+            <p class="login-desc">Sign in to manage your tours, captions, images, and website data.</p>
+        </div>
+
+        <div id="login-alert" class="login-alert">
+            <i class="fas fa-exclamation-circle"></i>
+            <span id="login-alert-text">Invalid username or password</span>
+        </div>
+
+        <form id="admin-login-form">
+            <div class="form-group">
+                <label for="admin-email" class="form-label">Email or Username</label>
+                <div class="input-icon-wrap">
+                    <i class="fas fa-user input-icon"></i>
+                    <input type="text" id="admin-email" class="form-input" required placeholder="admin@savarparadise.com" autocomplete="username" />
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="admin-password" class="form-label">Password</label>
+                <div class="input-icon-wrap">
+                    <i class="fas fa-lock input-icon"></i>
+                    <input type="password" id="admin-password" class="form-input" required placeholder="••••••••" autocomplete="current-password" />
+                </div>
+            </div>
+
+            <div class="form-extra-row">
+                <label class="remember-label">
+                    <input type="checkbox" id="remember-me" checked />
+                    <span>Remember this device</span>
+                </label>
+            </div>
+
+            <button type="submit" class="btn-login-submit" id="btn-login">
+                <i class="fas fa-sign-in-alt"></i>
+                <span>Sign In to Dashboard</span>
+            </button>
+        </form>
+
+        <div class="demo-credentials-box">
+            <div>🔑 <strong>Demo Access Credentials:</strong></div>
+            <div style="margin-top: 4px;">User: <code>admin</code> or <code>admin@savarparadise.com</code></div>
+            <div>Password: <code>admin123</code></div>
+            <span class="demo-quick-btn" id="btn-fill-demo">Click here to auto-fill credentials</span>
+        </div>
+
+        <a href="../index.html" class="back-to-site">
+            <i class="fas fa-arrow-left"></i> Back to Public Website
+        </a>
+    </div>
+
+    <!-- Core Scripts -->
+    <script src="../js/data.js"></script>
+    <script src="../js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check if already authenticated
+            if (window.sptgAuth && window.sptgAuth.isAuthenticated()) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            const loginForm = document.getElementById('admin-login-form');
+            const alertBox = document.getElementById('login-alert');
+            const alertText = document.getElementById('login-alert-text');
+            const fillDemoBtn = document.getElementById('btn-fill-demo');
+
+            // Quick Auto-fill button
+            if (fillDemoBtn) {
+                fillDemoBtn.addEventListener('click', () => {
+                    document.getElementById('admin-email').value = 'admin@savarparadise.com';
+                    document.getElementById('admin-password').value = 'admin123';
+                });
+            }
+
+            // Handle Login Submission
+            if (loginForm) {
+                loginForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const email = document.getElementById('admin-email').value.trim();
+                    const password = document.getElementById('admin-password').value.trim();
+                    const remember = document.getElementById('remember-me').checked;
+
+                    const res = window.sptgAuth.login(email, password, remember);
+                    if (res.success) {
+                        alertBox.className = 'login-alert';
+                        alertBox.style.display = 'none';
+                        window.location.href = 'index.html';
+                    } else {
+                        alertBox.className = 'login-alert error';
+                        alertText.textContent = res.message || 'Invalid username or password.';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

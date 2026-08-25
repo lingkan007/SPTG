@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard | Savar Paradise Tours &amp; Travels</title>
+    <link rel="icon" type="image/png" href="../images/logo.png" />
+    
+    <!-- Google Fonts & Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <!-- Admin CSS -->
+    <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+
+    <!-- 1. Sidebar Navigation Overlay & Drawer -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <aside class="admin-sidebar" id="admin-sidebar">
+        <!-- Sidebar Brand Header -->
+        <div class="sidebar-header">
+            <img src="../images/logo.png" alt="Savar Paradise Logo" class="sidebar-logo" />
+            <div>
+                <div class="sidebar-brand-title">SAVAR PARADISE</div>
+                <div class="sidebar-brand-subtitle">CMS Admin Panel</div>
+            </div>
+        </div>
+
+        <!-- Sidebar Navigation Menu -->
+        <nav class="sidebar-menu">
+            <div class="sidebar-section-label">Main Menu</div>
+            <a href="#" class="sidebar-nav-item active" data-view="dashboard-view">
+                <i class="fas fa-th-large"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="sidebar-nav-item" data-view="tours-view">
+                <i class="fas fa-suitcase-rolling"></i>
+                <span>All Tours</span>
+                <span class="sidebar-badge" id="sidebar-tours-count">8</span>
+            </a>
+            <a href="#" class="sidebar-nav-item" data-view="add-tour-view" onclick="window.sptgTours.openTourForm();">
+                <i class="fas fa-plus-circle"></i>
+                <span>Add New Tour</span>
+            </a>
+            <a href="#" class="sidebar-nav-item" data-view="gallery-view">
+                <i class="fas fa-images"></i>
+                <span>Photo Gallery</span>
+                <span class="sidebar-badge" id="sidebar-gallery-count">9</span>
+            </a>
+            <a href="#" class="sidebar-nav-item" data-view="captions-view">
+                <i class="fas fa-bullhorn"></i>
+                <span>Social Captions</span>
+            </a>
+
+            <div class="sidebar-section-label">Settings &amp; Content</div>
+            <a href="#" class="sidebar-nav-item" data-view="agency-view">
+                <i class="fas fa-building"></i>
+                <span>Agency Profile</span>
+            </a>
+            <a href="#" class="sidebar-nav-item" data-view="homepage-view">
+                <i class="fas fa-sliders-h"></i>
+                <span>Homepage Hero</span>
+            </a>
+            <a href="#" class="sidebar-nav-item" data-view="stats-view">
+                <i class="fas fa-chart-line"></i>
+                <span>Statistics</span>
+            </a>
+            <a href="#" class="sidebar-nav-item" data-view="messages-view">
+                <i class="fas fa-envelope-open-text"></i>
+                <span>Inquiries</span>
+                <span class="sidebar-badge" id="sidebar-inquiries-badge" style="background:#ef4444; display:none;">0</span>
+            </a>
+            <a href="#" class="sidebar-nav-item" data-view="backup-view">
+                <i class="fas fa-database"></i>
+                <span>Backup &amp; Restore</span>
+            </a>
+        </nav>
+
+        <!-- Sidebar Footer -->
+        <div class="sidebar-footer">
+            <button type="button" class="btn-sidebar-logout" id="btn-sidebar-logout">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Log Out</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- 2. Main Admin Workspace -->
+    <div class="admin-main">
+        
+        <!-- Topbar Navigation -->
+        <header class="admin-topbar">
+            <div class="topbar-left">
+                <button type="button" class="topbar-mobile-toggle" id="topbar-mobile-toggle" aria-label="Toggle Sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="topbar-page-title" id="topbar-page-title">Dashboard Overview</h1>
+            </div>
+
+            <div class="topbar-right">
+                <div class="topbar-date-badge">
+                    <i class="far fa-calendar-alt" style="color: var(--primary);"></i>
+                    <span id="topbar-live-date">Tuesday, 25 August 2026</span>
+                </div>
+
+                <a href="../index.html" target="_blank" rel="noopener noreferrer" class="btn-view-site">
+                    <i class="fas fa-external-link-alt"></i>
+                    <span>Public Website</span>
+                </a>
+
+                <div class="topbar-admin-profile">
+                    <div class="admin-avatar" id="admin-profile-avatar">A</div>
+                    <span style="font-weight: 700; font-size: 0.9rem;" id="admin-profile-name">Administrator</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <main class="admin-content-area">
+
+            <!-- ================================================================ -->
+            <!-- VIEW 1: DASHBOARD OVERVIEW -->
+            <!-- ================================================================ -->
+            <section id="dashboard-view" class="admin-view active">
+                <!-- Welcome Banner -->
+                <div class="welcome-banner">
+                    <div>
+                        <h2 class="welcome-title">Welcome back, Admin 👋</h2>
+                        <p class="welcome-subtitle">Manage your tours, promotional captions, images, and website data from one centralized dashboard.</p>
+                    </div>
+                    <button type="button" class="btn btn-primary" style="background:#ffffff; color:var(--primary-dark); font-weight:800;" onclick="window.sptgTours.openTourForm()">
+                        <i class="fas fa-plus"></i> Create Tour
+                    </button>
+                </div>
+
+                <!-- KPI Metrics Cards Grid -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-icon-wrap kpi-icon-green"><i class="fas fa-suitcase-rolling"></i></div>
+                        <div>
+                            <div class="kpi-value" id="kpi-total-tours">0</div>
+                            <div class="kpi-label">Total Tours</div>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon-wrap kpi-icon-orange"><i class="far fa-clock"></i></div>
+                        <div>
+                            <div class="kpi-value" id="kpi-upcoming-tours">0</div>
+                            <div class="kpi-label">Upcoming Tours</div>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon-wrap kpi-icon-teal"><i class="fas fa-check-double"></i></div>
+                        <div>
+                            <div class="kpi-value" id="kpi-published-tours">0</div>
+                            <div class="kpi-label">Published Tours</div>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon-wrap kpi-icon-purple"><i class="fas fa-pencil-ruler"></i></div>
+                        <div>
+                            <div class="kpi-value" id="kpi-draft-tours">0</div>
+                            <div class="kpi-label">Draft Tours</div>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon-wrap kpi-icon-blue"><i class="fas fa-map-marked-alt"></i></div>
+                        <div>
+                            <div class="kpi-value" id="kpi-total-destinations">0</div>
+                            <div class="kpi-label">Destinations</div>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon-wrap kpi-icon-red"><i class="far fa-envelope"></i></div>
+                        <div>
+                            <div class="kpi-value" id="kpi-total-inquiries">0</div>
+                            <div class="kpi-label">Booking Inquiries</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions Strip -->
+                <div class="quick-actions-strip">
+                    <span class="quick-actions-label"><i class="fas fa-bolt" style="color:var(--accent);"></i> Quick Actions:</span>
+                    <button type="button" class="btn-action-pill primary" onclick="window.sptgTours.openTourForm()">
+                        <i class="fas fa-plus"></i> Add New Tour
+                    </button>
+                    <button type="button" class="btn-action-pill" onclick="window.sptgAdmin.switchView('gallery-view')">
+                        <i class="fas fa-images"></i> Manage Gallery
+                    </button>
+                    <button type="button" class="btn-action-pill" onclick="window.sptgAdmin.switchView('captions-view')">
+                        <i class="fas fa-bullhorn"></i> Social Captions
+                    </button>
+                    <button type="button" class="btn-action-pill" onclick="window.sptgAdmin.switchView('agency-view')">
+                        <i class="fas fa-cog"></i> Agency Settings
+                    </button>
+                    <button type="button" class="btn-action-pill" onclick="window.sptgAdmin.switchView('backup-view')">
+                        <i class="fas fa-download"></i> Backup Data
+                    </button>
+                </div>
+
+                <!-- Split Grid: Recent Tours + Activity Log -->
+                <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem;">
+                    <!-- Recent Tours Summary -->
+                    <div class="content-card">
+                        <div class="card-header-row">
+                            <h3 class="card-header-title"><i class="fas fa-list-ul" style="color:var(--primary); margin-right:8px;"></i> Recent Tour Packages</h3>
+                            <button type="button" class="btn-action-pill" style="font-size:0.8rem; padding:5px 12px;" onclick="window.sptgAdmin.switchView('tours-view')">
+                                View All <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                        <div class="data-table-wrap">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Tour</th>
+                                        <th>Price</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dashboard-recent-tours-body">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity Log -->
+                    <div class="content-card">
+                        <div class="card-header-row">
+                            <h3 class="card-header-title"><i class="fas fa-history" style="color:var(--secondary); margin-right:8px;"></i> Recent Activity Log</h3>
+                            <span style="font-size:0.8rem; color:var(--text-muted);">Auto-tracked</span>
+                        </div>
+                        <div style="padding: 1.25rem;">
+                            <div class="activity-list" id="recent-activity-list">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================================================================ -->
+            <!-- VIEW 2: TOURS MANAGEMENT HUB -->
+            <!-- ================================================================ -->
+            <section id="tours-view" class="admin-view">
+                <div class="content-card">
+                    <div class="card-header-row">
+                        <div>
+                            <h3 class="card-header-title">Tour Packages Database</h3>
+                            <span style="font-size:0.85rem; color:var(--text-muted);" id="tour-count-badge">Showing 8 Tours</span>
+                        </div>
+                        <button type="button" class="btn btn-primary" onclick="window.sptgTours.openTourForm()">
+                            <i class="fas fa-plus"></i> Add New Tour
+                        </button>
+                    </div>
+
+                    <!-- Filter & Search Toolbar -->
+                    <div class="table-toolbar-row">
+                        <div class="table-search-box">
+                            <i class="fas fa-search table-search-icon"></i>
+                            <input type="text" id="tour-search-input" placeholder="Search tours by name, destination, category, date..." />
+                        </div>
+
+                        <div class="table-filter-group">
+                            <select id="tour-status-filter" class="table-select-filter">
+                                <option value="all">All Statuses</option>
+                                <option value="published">Published</option>
+                                <option value="draft">Drafts</option>
+                                <option value="archived">Archived</option>
+                            </select>
+
+                            <select id="tour-category-filter" class="table-select-filter">
+                                <option value="all">All Categories</option>
+                                <option value="Day Tour">Day Tour</option>
+                                <option value="Relax Tour">Relax Tour</option>
+                            </select>
+
+                            <select id="tour-date-filter" class="table-select-filter">
+                                <option value="all">All Dates</option>
+                                <option value="upcoming">Upcoming Only</option>
+                                <option value="completed">Completed Only</option>
+                            </select>
+
+                            <select id="tour-sort-filter" class="table-select-filter">
+                                <option value="newest">Newest First</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="date">Departure Date</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Table Wrap -->
+                    <div class="data-table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Tour Package</th>
+                                    <th>Destination</th>
+                                    <th>Date &amp; Duration</th>
+                                    <th>Price</th>
+                                    <th>Status</th>
+                                    <th>Seat Capacity</th>
+                                    <th style="text-align:right;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tour-table-body">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================================================================ -->
+            <!-- VIEW 3: ADD / EDIT MULTI-SECTION TOUR FORM -->
+            <!-- ================================================================ -->
+            <section id="add-tour-view" class="admin-view">
+                <form id="tour-editor-form" onsubmit="event.preventDefault(); window.sptgTours.saveTourData();">
+                    
+                    <!-- Form Title & Breadcrumb -->
+                    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom: 1.5rem; flex-wrap:wrap; gap:1rem;">
+                        <div>
+                            <h2 style="font-size:1.5rem; font-weight:800; color:var(--dark);" id="tour-form-header-title">Create New Tour Package</h2>
+                            <p style="font-size:0.88rem; color:var(--text-muted);">Fill in the package details below. All fields sync automatically with the public website.</p>
+                        </div>
+                        <button type="button" class="btn btn-secondary" onclick="window.sptgAdmin.switchView('tours-view')">
+                            <i class="fas fa-arrow-left"></i> Back to Tours List
+                        </button>
+                    </div>
+
+                    <!-- Section A: Basic Information -->
+                    <div class="form-section-card">
+                        <div class="form-section-header">
+                            <h3 class="form-section-title"><i class="fas fa-info-circle" style="color:var(--primary);"></i> Section A — Basic Information</h3>
+                            <span style="font-size:0.8rem; color:var(--text-muted);">Title, destination &amp; status</span>
+                        </div>
+                        <div class="form-section-body">
+                            <div class="form-grid-2" style="margin-bottom:1.25rem;">
+                                <div class="form-group">
+                                    <label class="form-label" for="tour-title">Tour Title (English) *</label>
+                                    <input type="text" id="tour-title" class="form-input" required placeholder="e.g. Cox's Bazar Relax & Marine Drive Tour" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="tour-title-bn">Tour Title (বাংলা / Bengali)</label>
+                                    <input type="text" id="tour-title-bn" class="form-input" placeholder="e.g. কক্সবাজার রিলাক্স ও মেরিন ড্রাইভ ট্যুর" />
+                                </div>
+                            </div>
+
+                            <div class="form-grid-3" style="margin-bottom:1.25rem;">
+                                <div class="form-group">
+                                    <label class="form-label" for="tour-destination">Destination *</label>
+                                    <input type="text" id="tour-destination" class="form-input" required placeholder="e.g. Cox's Bazar" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="tour-destination-bn">Destination (বাংলা)</label>
+                                    <input type="text" id="tour-destination-bn" class="form-input" placeholder="e.g. কক্সবাজার" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="tour-category">Category *</label>
+                                    <select id="tour-category" class="form-select">
+                                        <option value="Day Tour">Day Tour</option>
+                                        <option value="Relax Tour">Relax Tour</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-grid-3">
+                                <div class="form-group">
+                                    <label class="form-label" for="tour-status">Publication Status</label>
+                                    <select id="tour-status" class="form-select">
+                                        <option value="published">Published (Visible on Website)</option>
+                                        <option value="draft">Draft (Hidden from Public)</option>
+                                        <option value="archived">Archived</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="tour-badge">Promotional Badge Tag</label>
+                                    <input type="text" id="tour-badge" class="form-input" placeholder="e.g. Most Popular / Special Offer" />
+                                </div>
+                                <div class="form-group" style="justify-content:center;">
+                                    <label class="form-label" style="display:flex; align-items:center; gap:8px; cursor:pointer; margin-top:1.5rem;">
+                                        <input type="checkbox" id="tour-featured" style="width:18px; height:18px;" />
+                                        <span>Show in Featured Tours Section</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section B: Date, Duration & Meeting Point -->
+                    <div class="form-section-card">
+                        <div class="form-section-header">
+                            <h3 class="form-section-title"><i class="far fa-calendar-alt" style="color:var(--secondary);"></i> Section B — Date &amp; Duration</h3>
+                            <span style="font-size:0.8rem; color:var(--text-muted);">Schedules &amp; meeting points</span>
+                        </div>
+                        <div class="form-section-body">
+                            <div class="form-grid-3" style="margin-bottom:1.25rem;">
+                                <div class="form-group">
+                                    <label class="form-label" for="tour-date">Departure Date (YYYY-MM-DD) *</label>
+                                    <input type="date" id="tour-date" class="form-input" required />
+                                    <span class="form-hint">Used for live countdown timers on upcoming tours.</span>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="tour-date-display">Date Display Text</label>
+                                    <input type="text" id="tour-date-display" class="form-input" placeholder="e.g. 15 September 2026" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="tour-duration">Duration Text</label>
+                                    <input type="text" id="tour-duration" class="form-input" placeholder="e.g. 2 Days / 1 Night" />
+                                </div>
+                            </div>
+
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label class="form-label" for="tour-duration-bn">Duration (বাংলা)</label>
+                                    <input type="text" id="tour-duration-bn" class="form-input" placeholder="e.g. ২ দিন / ১ রাত" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="tour-meeting-point">Meeting &amp; Boarding Point</label>
+                                    <input type="text" id="tour-meeting-point" class="form-input" placeholder="e.g. Savar Bus Stand / Gabtoli Counter, Dhaka" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section C: Pricing & Seat Capacity -->
+                    <div class="form-section-card">
+                        <div class="form-section-header">
+                            <h3 class="form-section-title"><i class="fas fa-tag" style="color:var(--accent);"></i> Section C — Pricing &amp; Seat Availability</h3>
+                            <span style="font-size:0.8rem; color:var(--text-muted);">Auto-calculates discounts &amp; seat progress</span>
+                        </div>
+                        <div class="form-section-body">
+                            <div class="form-grid-4" style="margin-bottom:1.25rem;">
+                                <div class="form-group">
+                                    <label class="form-label" for="tour-price">Package Price (৳ BDT) *</label>
+                                    <input type="number" id="tour-price" class="form-input" required min="0" oninput="window.sptgTours.calculatePricingAndSeats()" placeholder="1299" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="tour-price-original">Original Price (৳ Optional)</label>
+                                    <input type="number" id="tour-price-original" class="form-input" min="0" oninput="window.sptgTours.calculatePricingAndSeats()" placeholder="1599" />
+                                    <span class="discount-preview-tag" id="discount-calc-badge" style="display:none; margin-top:4px;">20% OFF</span>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="tour-seats-total">Total Seat Capacity</label>
+                                    <input type="number" id="tour-seats-total" class="form-input" min="1" oninput="window.sptgTours.calculatePricingAndSeats()" value="30" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="tour-seats-available">Available Seats Left</label>
+                                    <input type="number" id="tour-seats-available" class="form-input" min="0" oninput="window.sptgTours.calculatePricingAndSeats()" value="12" />
+                                </div>
+                            </div>
+
+                            <div style="background:var(--bg-card-alt); padding:1rem; border-radius:8px; border:1px solid var(--border-light);">
+                                <label class="form-label" style="font-size:0.8rem; margin-bottom:4px;">Seat Occupancy Visual Preview:</label>
+                                <div class="seat-progress-bar" style="height:10px;">
+                                    <div class="seat-progress-fill" id="form-seat-progress" style="width: 60%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section D: Logistics & Amenities -->
+                    <div class="form-section-card">
+                        <div class="form-section-header">
+                            <h3 class="form-section-title"><i class="fas fa-bus" style="color:var(--ocean);"></i> Section D — Transport, Stay &amp; Meals</h3>
+                            <span style="font-size:0.8rem; color:var(--text-muted);">Trip amenities</span>
+                        </div>
+                        <div class="form-section-body">
+                            <div class="form-grid-3">
+                                <div class="form-group">
+                                    <label class="form-label" for="tour-transport">Transportation</label>
+                                    <input type="text" id="tour-transport" class="form-input" placeholder="e.g. AC Hino 1J Tourist Bus" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="tour-stay">Accommodation</label>
+                                    <input type="text" id="tour-stay" class="form-input" placeholder="e.g. 3-Star Deluxe Hotel (Near Beach)" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="tour-meals">Meals Included</label>
+                                    <input type="text" id="tour-meals" class="form-input" placeholder="e.g. 1 Breakfast, 1 Sea Fish Lunch, 1 Dinner" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section E: Description & Highlights -->
+                    <div class="form-section-card">
+                        <div class="form-section-header">
+                            <h3 class="form-section-title"><i class="fas fa-align-left" style="color:var(--primary);"></i> Section E — Description &amp; Highlights</h3>
+                            <span style="font-size:0.8rem; color:var(--text-muted);">Overview and key attractions</span>
+                        </div>
+                        <div class="form-section-body">
+                            <div class="form-group" style="margin-bottom:1.5rem;">
+                                <label class="form-label" for="tour-description">Tour Description</label>
+                                <textarea id="tour-description" class="form-textarea" rows="4" placeholder="Describe the tour package, experiences, natural sights, and unique benefits..."></textarea>
+                            </div>
+
+                            <label class="form-label" style="margin-bottom:8px;">Tour Highlights Checklist:</label>
+                            <div class="dynamic-items-container" id="highlights-container">
+                                <!-- Populated dynamically -->
+                            </div>
+                            <button type="button" class="btn-add-dynamic" onclick="window.sptgTours.addHighlight()">
+                                <i class="fas fa-plus"></i> Add Highlight Item
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Section F: Package Inclusions & Exclusions -->
+                    <div class="form-section-card">
+                        <div class="form-section-header">
+                            <h3 class="form-section-title"><i class="fas fa-check-double" style="color:var(--primary-dark);"></i> Section F — Inclusions &amp; Exclusions</h3>
+                            <span style="font-size:0.8rem; color:var(--text-muted);">What's included and excluded</span>
+                        </div>
+                        <div class="form-section-body">
+                            <div class="form-grid-2">
+                                <div>
+                                    <label class="form-label" style="color:var(--primary-dark); margin-bottom:8px;"><i class="fas fa-check-circle" style="color:var(--primary);"></i> Package Includes (✔)</label>
+                                    <div class="dynamic-items-container" id="includes-container">
+                                        <!-- Populated dynamically -->
+                                    </div>
+                                    <button type="button" class="btn-add-dynamic" onclick="window.sptgTours.addIncludeItem()">
+                                        <i class="fas fa-plus"></i> Add Inclusion
+                                    </button>
+                                </div>
+
+                                <div>
+                                    <label class="form-label" style="color:#b91c1c; margin-bottom:8px;"><i class="fas fa-times-circle" style="color:#ef4444;"></i> Package Excludes (✘)</label>
+                                    <div class="dynamic-items-container" id="excludes-container">
+                                        <!-- Populated dynamically -->
+                                    </div>
+                                    <button type="button" class="btn-add-dynamic" style="border-color:#ef4444; color:#b91c1c;" onclick="window.sptgTours.addExcludeItem()">
+                                        <i class="fas fa-plus"></i> Add Exclusion
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section G: Interactive Itinerary Builder -->
+                    <div class="form-section-card">
+                        <div class="form-section-header">
+                            <h3 class="form-section-title"><i class="fas fa-route" style="color:var(--secondary);"></i> Section G — Day-by-Day Itinerary Builder</h3>
+                            <button type="button" class="btn-add-dynamic" onclick="window.sptgTours.addDay()">
+                                <i class="fas fa-plus"></i> + Add Another Day
+                            </button>
+                        </div>
+                        <div class="form-section-body">
+                            <div id="itinerary-builder-container">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section H: Image Manager & Google Drive Link -->
+                    <div class="form-section-card">
+                        <div class="form-section-header">
+                            <h3 class="form-section-title"><i class="fas fa-camera" style="color:var(--ocean);"></i> Section H — Tour Images &amp; Google Drive</h3>
+                            <span style="font-size:0.8rem; color:var(--text-muted);">Photos and album links</span>
+                        </div>
+                        <div class="form-section-body">
+                            <div class="form-group" style="margin-bottom:1.5rem;">
+                                <label class="form-label" for="tour-drive-link">Google Drive Full Photo Album Link</label>
+                                <div style="display:flex; gap:8px;">
+                                    <input type="url" id="tour-drive-link" class="form-input" placeholder="https://drive.google.com/drive/folders/..." />
+                                    <button type="button" class="btn btn-secondary" style="white-space:nowrap;" onclick="window.sptgTours.testDriveLink()">
+                                        <i class="fas fa-external-link-alt"></i> Test Drive Link
+                                    </button>
+                                </div>
+                                <span class="form-hint">The public website displays a "📁 View Full Photo Album" button that opens this link in a new tab. Leave empty to hide the button.</span>
+                            </div>
+
+                            <label class="form-label" style="margin-bottom:8px;">Tour Images &amp; Thumbnails (Upload from Device or Web URL):</label>
+                            
+                            <!-- Device Upload Dropzone -->
+                            <div class="image-upload-dropzone" id="tour-image-dropzone" onclick="document.getElementById('tour-device-input').click()">
+                                <input type="file" id="tour-device-input" accept="image/*" multiple style="display:none;" onchange="window.sptgTours.handleDeviceFiles(this.files)" />
+                                <div class="dropzone-icon">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                </div>
+                                <div class="dropzone-title">Click to Browse Device or Drag &amp; Drop Photos Here</div>
+                                <div class="dropzone-subtitle">Supports JPG, PNG, WebP • Multi-select allowed • Optimized automatically</div>
+                            </div>
+
+                            <!-- Web URL Input Alternative -->
+                            <div style="display:flex; gap:8px; margin-bottom:1rem; align-items:center;">
+                                <input type="url" id="new-image-url" class="form-input" placeholder="Or paste an image web URL (e.g. https://images.unsplash.com/...)" />
+                                <button type="button" class="btn btn-secondary" style="white-space:nowrap;" onclick="window.sptgTours.addImageUrl()">
+                                    <i class="fas fa-plus"></i> Add Web URL
+                                </button>
+                            </div>
+                            <div class="image-manager-grid" id="form-images-grid">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section I: Social Media Caption Studio -->
+                    <div class="form-section-card">
+                        <div class="form-section-header">
+                            <h3 class="form-section-title"><i class="fab fa-facebook-square" style="color:#1877f2;"></i> Section I — Social Media Promotional Caption</h3>
+                            <button type="button" class="btn btn-secondary" style="font-size:0.82rem; padding:6px 14px;" onclick="window.sptgTours.generateCaptionTemplate()">
+                                <i class="fas fa-magic" style="color:var(--accent);"></i> Generate Caption Template
+                            </button>
+                        </div>
+                        <div class="form-section-body">
+                            <div class="caption-studio-grid">
+                                <div class="caption-editor-pane">
+                                    <div class="form-group">
+                                        <label class="form-label" for="tour-caption">Promotional Caption Body</label>
+                                        <textarea id="tour-caption" class="form-textarea" rows="10" oninput="window.sptgTours.updateCaptionPreview()" placeholder="Promotional caption with emojis, dates, package highlights, and booking numbers..."></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="tour-hashtags">Hashtags (Comma separated)</label>
+                                        <input type="text" id="tour-hashtags" class="form-input" placeholder="#SavarParadise, #CoxsBazarTour, #BangladeshTravel" />
+                                    </div>
+                                </div>
+
+                                <div class="caption-preview-pane">
+                                    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.75rem;">
+                                        <span style="font-size:0.85rem; font-weight:700; color:var(--primary-light);"><i class="fas fa-mobile-alt"></i> Live Post Preview:</span>
+                                        <button type="button" class="btn-action-pill" style="font-size:0.78rem; padding:4px 10px; background:rgba(255,255,255,0.15); color:#fff; border:none;" onclick="window.sptgTours.copyFormCaption()">
+                                            <i class="far fa-copy"></i> Copy
+                                        </button>
+                                    </div>
+                                    <div class="caption-preview-content" id="caption-live-preview"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section J: Important Notes -->
+                    <div class="form-section-card">
+                        <div class="form-section-header">
+                            <h3 class="form-section-title"><i class="fas fa-exclamation-triangle" style="color:var(--accent-warm);"></i> Section J — Important Notes &amp; Guidelines</h3>
+                        </div>
+                        <div class="form-section-body">
+                            <div class="dynamic-items-container" id="notes-container">
+                                <!-- Populated dynamically -->
+                            </div>
+                            <button type="button" class="btn-add-dynamic" onclick="window.sptgTours.addNote()">
+                                <i class="fas fa-plus"></i> Add Note
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Sticky Bottom Form Action Bar -->
+                    <div class="form-sticky-actions">
+                        <button type="button" class="btn btn-secondary" onclick="window.sptgAdmin.switchView('tours-view')">
+                            Cancel &amp; Discard
+                        </button>
+                        <div style="display:flex; gap:10px;">
+                            <button type="button" class="btn btn-secondary" onclick="window.sptgTours.saveTourData('draft')">
+                                <i class="fas fa-pencil-ruler"></i> Save as Draft
+                            </button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-check-circle"></i> Save &amp; Publish Tour
+                            </button>
+                        </div>
+                    </div>
+
+                </form>
+            </section>
+
+            <!-- ================================================================ -->
+            <!-- VIEW 4: PHOTO GALLERY MANAGER -->
+            <!-- ================================================================ -->
+            <section id="gallery-view" class="admin-view">
+                <div class="content-card" style="margin-bottom:1.5rem;">
+                    <div class="card-header-row">
+                        <h3 class="card-header-title"><i class="fas fa-plus-circle" style="color:var(--primary); margin-right:8px;"></i> Add New Photo to Gallery</h3>
+                    </div>
+                    <div style="padding:1.5rem;">
+                        <form onsubmit="window.sptgGallery.addNewPhoto(event)">
+                            <div class="form-grid-3" style="margin-bottom:1rem;">
+                                <div class="form-group">
+                                    <label class="form-label" for="gallery-new-url">Image Source (URL or Device) *</label>
+                                    <div style="display:flex; gap:8px;">
+                                        <input type="text" id="gallery-new-url" class="form-input" required placeholder="Paste image URL or browse device..." />
+                                        <button type="button" class="btn btn-secondary" style="white-space:nowrap; padding: 6px 12px; font-size: 0.85rem;" onclick="document.getElementById('gallery-device-input').click()">
+                                            <i class="fas fa-folder-open"></i> Device
+                                        </button>
+                                        <input type="file" id="gallery-device-input" accept="image/*" style="display:none;" onchange="window.sptgGallery.handleDevicePhoto(this.files)" />
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="gallery-new-title">Photo Title</label>
+                                    <input type="text" id="gallery-new-title" class="form-input" placeholder="e.g. Sajek Cloud Inversion" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="gallery-new-dest">Destination Tag</label>
+                                    <input type="text" id="gallery-new-dest" class="form-input" placeholder="e.g. Sajek Valley" />
+                                </div>
+                            </div>
+                            <div class="form-group" style="margin-bottom:1rem;">
+                                <label class="form-label" for="gallery-new-caption">Caption Description</label>
+                                <input type="text" id="gallery-new-caption" class="form-input" placeholder="e.g. Sunset view from the ridge..." />
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-upload"></i> Add to Public Gallery
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-header-row">
+                        <h3 class="card-header-title">Gallery Album</h3>
+                        <div id="gallery-filter-tabs-admin" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
+                    </div>
+                    <div style="padding:1.5rem;">
+                        <div class="gallery-admin-grid" id="gallery-manager-grid"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================================================================ -->
+            <!-- VIEW 5: SOCIAL MEDIA CAPTION STUDIO -->
+            <!-- ================================================================ -->
+            <section id="captions-view" class="admin-view">
+                <div class="content-card">
+                    <div class="card-header-row">
+                        <div>
+                            <h3 class="card-header-title">Social Media Caption Studio</h3>
+                            <p style="font-size:0.85rem; color:var(--text-muted);">Quickly generate, customize, preview and copy promotional captions for Facebook and Instagram.</p>
+                        </div>
+                        <button type="button" class="btn btn-primary" onclick="window.sptgCaptions.saveStudioCaption()">
+                            <i class="fas fa-save"></i> Save Changes to Tour
+                        </button>
+                    </div>
+                    <div style="padding:1.5rem;">
+                        <div style="margin-bottom:1.5rem;">
+                            <label class="form-label" for="caption-studio-tour-select">Select Tour Package:</label>
+                            <select id="caption-studio-tour-select" class="form-select" onchange="window.sptgCaptions.onTourSelected()">
+                                <!-- Populated dynamically -->
+                            </select>
+                        </div>
+
+                        <!-- Emoji Toolbar -->
+                        <div style="background:var(--bg-card-alt); padding:10px 14px; border-radius:8px; border:1px solid var(--border-light); margin-bottom:1rem; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                            <span style="font-size:0.82rem; font-weight:700; color:var(--text-muted);">Quick Emojis:</span>
+                            <button type="button" class="btn-action-pill" style="padding:3px 8px; font-size:1rem;" onclick="window.sptgCaptions.insertEmoji('🌴')">🌴</button>
+                            <button type="button" class="btn-action-pill" style="padding:3px 8px; font-size:1rem;" onclick="window.sptgCaptions.insertEmoji('🌊')">🌊</button>
+                            <button type="button" class="btn-action-pill" style="padding:3px 8px; font-size:1rem;" onclick="window.sptgCaptions.insertEmoji('🏔️')">🏔️</button>
+                            <button type="button" class="btn-action-pill" style="padding:3px 8px; font-size:1rem;" onclick="window.sptgCaptions.insertEmoji('☁️')">☁️</button>
+                            <button type="button" class="btn-action-pill" style="padding:3px 8px; font-size:1rem;" onclick="window.sptgCaptions.insertEmoji('✈️')">✈️</button>
+                            <button type="button" class="btn-action-pill" style="padding:3px 8px; font-size:1rem;" onclick="window.sptgCaptions.insertEmoji('📅')">📅</button>
+                            <button type="button" class="btn-action-pill" style="padding:3px 8px; font-size:1rem;" onclick="window.sptgCaptions.insertEmoji('💰')">💰</button>
+                            <button type="button" class="btn-action-pill" style="padding:3px 8px; font-size:1rem;" onclick="window.sptgCaptions.insertEmoji('📞')">📞</button>
+                            <button type="button" class="btn-action-pill" style="padding:3px 8px; font-size:1rem;" onclick="window.sptgCaptions.insertEmoji('✨')">✨</button>
+                            <button type="button" class="btn-action-pill" style="padding:3px 8px; font-size:1rem;" onclick="window.sptgCaptions.insertEmoji('✔')">✔</button>
+                            <button type="button" class="btn-action-pill" style="padding:3px 8px; font-size:1rem;" onclick="window.sptgCaptions.insertEmoji('🇧🇩')">🇧🇩</button>
+                            
+                            <button type="button" class="btn-action-pill primary" style="font-size:0.8rem; margin-left:auto;" onclick="window.sptgCaptions.generateStudioTemplate()">
+                                <i class="fas fa-magic"></i> Generate Fresh Template
+                            </button>
+                        </div>
+
+                        <div class="caption-studio-grid">
+                            <div>
+                                <label class="form-label" for="studio-caption-textarea">Promotional Caption Text:</label>
+                                <textarea id="studio-caption-textarea" class="form-textarea" rows="12" oninput="window.sptgCaptions.updateStudioPreview()"></textarea>
+                                
+                                <div style="margin-top:1rem;">
+                                    <label class="form-label" for="studio-hashtags-input">Hashtags List:</label>
+                                    <input type="text" id="studio-hashtags-input" class="form-input" />
+                                </div>
+                            </div>
+
+                            <div class="caption-preview-pane">
+                                <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.75rem;">
+                                    <span style="font-size:0.85rem; font-weight:700; color:var(--primary-light);"><i class="fas fa-mobile-alt"></i> Mobile Post Preview</span>
+                                    <div style="display:flex; gap:6px;">
+                                        <button type="button" class="btn-action-pill" style="font-size:0.75rem; padding:4px 8px; background:rgba(255,255,255,0.2); color:#fff; border:none;" onclick="window.sptgCaptions.copyStudioCaption(false)">
+                                            <i class="far fa-copy"></i> Copy Body
+                                        </button>
+                                        <button type="button" class="btn-action-pill primary" style="font-size:0.75rem; padding:4px 8px;" onclick="window.sptgCaptions.copyStudioCaption(true)">
+                                            <i class="far fa-copy"></i> Copy + Hashtags
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="caption-preview-content" id="studio-live-preview"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================================================================ -->
+            <!-- VIEW 6: AGENCY INFORMATION & CONTACTS -->
+            <!-- ================================================================ -->
+            <section id="agency-view" class="admin-view">
+                <form onsubmit="window.sptgSettings.saveAgencyInfo(event)">
+                    <div class="content-card">
+                        <div class="card-header-row">
+                            <h3 class="card-header-title"><i class="fas fa-building" style="color:var(--primary); margin-right:8px;"></i> Agency General Profile &amp; Contact</h3>
+                            <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Profile</button>
+                        </div>
+                        <div style="padding:1.5rem;">
+                            <div class="form-grid-2" style="margin-bottom:1.25rem;">
+                                <div class="form-group">
+                                    <label class="form-label" for="set-agency-name">Agency Name</label>
+                                    <input type="text" id="set-agency-name" class="form-input" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="set-agency-subtitle">Subtitle</label>
+                                    <input type="text" id="set-agency-subtitle" class="form-input" />
+                                </div>
+                            </div>
+
+                            <div class="form-grid-3" style="margin-bottom:1.25rem;">
+                                <div class="form-group">
+                                    <label class="form-label" for="set-agency-phone">Hotline Phone</label>
+                                    <input type="text" id="set-agency-phone" class="form-input" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="set-agency-phone-display">Display Phone</label>
+                                    <input type="text" id="set-agency-phone-display" class="form-input" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="set-agency-whatsapp">WhatsApp Number (International)</label>
+                                    <input type="text" id="set-agency-whatsapp" class="form-input" />
+                                </div>
+                            </div>
+
+                            <div class="form-grid-2" style="margin-bottom:1.25rem;">
+                                <div class="form-group">
+                                    <label class="form-label" for="set-agency-email">Email Inquiries</label>
+                                    <input type="email" id="set-agency-email" class="form-input" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="set-agency-hours">Office Hours</label>
+                                    <input type="text" id="set-agency-hours" class="form-input" />
+                                </div>
+                            </div>
+
+                            <div class="form-group" style="margin-bottom:1.5rem;">
+                                <label class="form-label" for="set-agency-address">Physical Office Address</label>
+                                <input type="text" id="set-agency-address" class="form-input" />
+                            </div>
+
+                            <h4 style="font-size:1rem; margin-bottom:1rem; color:var(--dark); border-top:1px solid var(--border-light); padding-top:1.25rem;">Social Media Links</h4>
+                            <div class="form-grid-3">
+                                <div class="form-group">
+                                    <label class="form-label" for="set-social-facebook"><i class="fab fa-facebook" style="color:#1877f2;"></i> Facebook Page URL</label>
+                                    <input type="url" id="set-social-facebook" class="form-input" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="set-social-instagram"><i class="fab fa-instagram" style="color:#e4405f;"></i> Instagram Profile URL</label>
+                                    <input type="url" id="set-social-instagram" class="form-input" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="set-social-messenger"><i class="fab fa-facebook-messenger" style="color:#0084ff;"></i> Messenger Chat URL</label>
+                                    <input type="url" id="set-social-messenger" class="form-input" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="set-social-youtube"><i class="fab fa-youtube" style="color:#ff0000;"></i> YouTube Channel URL</label>
+                                    <input type="url" id="set-social-youtube" class="form-input" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="set-social-map"><i class="fas fa-map-marker-alt" style="color:var(--primary);"></i> Google Maps Link</label>
+                                    <input type="url" id="set-social-map" class="form-input" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </section>
+
+            <!-- ================================================================ -->
+            <!-- VIEW 7: HOMEPAGE HERO SETTINGS -->
+            <!-- ================================================================ -->
+            <section id="homepage-view" class="admin-view">
+                <form onsubmit="window.sptgSettings.saveHomepageSettings(event)">
+                    <div class="content-card">
+                        <div class="card-header-row">
+                            <h3 class="card-header-title"><i class="fas fa-sliders-h" style="color:var(--primary); margin-right:8px;"></i> Homepage Hero Banner Customization</h3>
+                            <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Homepage</button>
+                        </div>
+                        <div style="padding:1.5rem;">
+                            <div class="form-grid-3" style="margin-bottom:1.25rem;">
+                                <div class="form-group">
+                                    <label class="form-label" for="set-hero-badge">Hero Top Badge Tag</label>
+                                    <input type="text" id="set-hero-badge" class="form-input" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="set-hero-title-prefix">Title Prefix</label>
+                                    <input type="text" id="set-hero-title-prefix" class="form-input" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="set-hero-title-highlight">Title Highlight (Gold)</label>
+                                    <input type="text" id="set-hero-title-highlight" class="form-input" />
+                                </div>
+                            </div>
+
+                            <div class="form-grid-2" style="margin-bottom:1.25rem;">
+                                <div class="form-group">
+                                    <label class="form-label" for="set-hero-subtitle">Subtitle</label>
+                                    <input type="text" id="set-hero-subtitle" class="form-input" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="set-hero-tagline">Tagline</label>
+                                    <input type="text" id="set-hero-tagline" class="form-input" />
+                                </div>
+                            </div>
+
+                            <div class="form-group" style="margin-bottom:1.25rem;">
+                                <label class="form-label" for="set-hero-desc">Hero Description</label>
+                                <textarea id="set-hero-desc" class="form-textarea" rows="3"></textarea>
+                            </div>
+
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label class="form-label" for="set-hero-btn1-text">Primary CTA Button Text</label>
+                                    <input type="text" id="set-hero-btn1-text" class="form-input" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="set-hero-btn2-text">Secondary CTA Button Text</label>
+                                    <input type="text" id="set-hero-btn2-text" class="form-input" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </section>
+
+            <!-- ================================================================ -->
+            <!-- VIEW 8: STATISTICS MANAGEMENT -->
+            <!-- ================================================================ -->
+            <section id="stats-view" class="admin-view">
+                <form onsubmit="window.sptgSettings.saveStatsSettings(event)">
+                    <div class="content-card">
+                        <div class="card-header-row">
+                            <h3 class="card-header-title"><i class="fas fa-chart-line" style="color:var(--primary); margin-right:8px;"></i> Live Agency Statistics</h3>
+                            <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Statistics</button>
+                        </div>
+                        <div style="padding:1.5rem;">
+                            <div class="form-grid-3">
+                                <div class="form-group">
+                                    <label class="form-label" for="set-stat-tours">Tours Organized (Count)</label>
+                                    <input type="number" id="set-stat-tours" class="form-input" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="set-stat-travelers">Happy Travelers (Count)</label>
+                                    <input type="number" id="set-stat-travelers" class="form-input" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="set-stat-destinations">Destinations (Count)</label>
+                                    <input type="number" id="set-stat-destinations" class="form-input" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="set-stat-years">Years Experience (Count)</label>
+                                    <input type="number" id="set-stat-years" class="form-input" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="set-stat-rating">Average Rating (e.g. 4.9)</label>
+                                    <input type="number" step="0.1" min="1" max="5" id="set-stat-rating" class="form-input" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </section>
+
+            <!-- ================================================================ -->
+            <!-- VIEW 9: MESSAGES & BOOKING INQUIRIES -->
+            <!-- ================================================================ -->
+            <section id="messages-view" class="admin-view">
+                <div class="content-card">
+                    <div class="card-header-row">
+                        <h3 class="card-header-title"><i class="fas fa-inbox" style="color:var(--primary); margin-right:8px;"></i> Customer Booking Inquiries</h3>
+                        <span style="font-size:0.85rem; color:var(--text-muted);">Real-time inquiries from website contact form</span>
+                    </div>
+                    <div class="data-table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Customer Name</th>
+                                    <th>Phone / WhatsApp</th>
+                                    <th>Requested Tour</th>
+                                    <th>Travelers</th>
+                                    <th>Message / Notes</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="messages-table-body">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================================================================ -->
+            <!-- VIEW 10: DATA BACKUP & RESTORE -->
+            <!-- ================================================================ -->
+            <section id="backup-view" class="admin-view">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem; margin-bottom:2rem;">
+                    <!-- Export Box -->
+                    <div class="content-card">
+                        <div class="card-header-row">
+                            <h3 class="card-header-title"><i class="fas fa-download" style="color:var(--primary); margin-right:8px;"></i> Export Full Backup</h3>
+                        </div>
+                        <div style="padding:1.5rem;">
+                            <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:1.5rem; line-height:1.6;">
+                                Download a complete JSON archive of all your tour packages, Google Drive album links, social captions, agency settings, and statistics.
+                            </p>
+                            <button type="button" class="btn btn-primary" id="btn-export-backup">
+                                <i class="fas fa-file-download"></i> Download JSON Backup
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Import Box -->
+                    <div class="content-card">
+                        <div class="card-header-row">
+                            <h3 class="card-header-title"><i class="fas fa-upload" style="color:var(--ocean); margin-right:8px;"></i> Import Backup Archive</h3>
+                        </div>
+                        <div style="padding:1.5rem;">
+                            <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:1rem; line-height:1.6;">
+                                Restore your database from a previously exported JSON backup file.
+                            </p>
+                            <input type="file" id="import-file-input" accept=".json" style="display:block; margin-bottom:1rem; font-size:0.85rem;" />
+                            <span class="form-hint" style="display:block; color:var(--danger); margin-top:4px;">
+                                ⚠️ Note: Importing will replace all existing local database items.
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reset Demo Data -->
+                <div class="content-card" style="border-color: rgba(239, 68, 68, 0.3); background: #fffcfc;">
+                    <div class="card-header-row" style="background:#fef2f2;">
+                        <h3 class="card-header-title" style="color:#b91c1c;"><i class="fas fa-redo-alt" style="margin-right:8px;"></i> Restore Default Sample Data</h3>
+                    </div>
+                    <div style="padding:1.5rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem;">
+                        <div>
+                            <div style="font-weight:700; color:#b91c1c;">Reset to 8 Original Bangladesh Tour Packages</div>
+                            <p style="font-size:0.85rem; color:var(--text-muted);">Restores Cox's Bazar, Sajek, Bandarban, Sylhet, Sreemangal, Sundarbans, Saint Martin, and Tanguar Haor demo tours.</p>
+                        </div>
+                        <button type="button" class="btn btn-danger" id="btn-reset-demo-data">
+                            <i class="fas fa-trash-restore"></i> Reset Sample Data
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- 3. Modals & Notifications -->
+    
+    <!-- Delete Confirmation Modal -->
+    <div class="admin-modal-backdrop" id="delete-confirm-modal">
+        <div class="admin-modal-card" style="max-width:480px; text-align:center;">
+            <div style="width:60px; height:60px; border-radius:50%; background:#fee2e2; color:#ef4444; font-size:1.75rem; display:flex; align-items:center; justify-content:center; margin:0 auto 1.25rem;">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <h3 style="font-size:1.3rem; margin-bottom:0.5rem; color:var(--dark);">Confirm Permanent Deletion</h3>
+            <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:1rem;">Are you sure you want to permanently delete this tour package?</p>
+            <div id="delete-tour-name" style="font-weight:700; color:var(--primary-dark); margin-bottom:1.5rem; font-size:1.05rem;"></div>
+            
+            <div style="display:flex; justify-content:center; gap:10px;">
+                <button type="button" class="btn btn-secondary" onclick="window.sptgTours.closeDeleteModal()">Cancel</button>
+                <button type="button" class="btn btn-danger" id="btn-confirm-delete">Delete Tour</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Public Tour Preview Modal -->
+    <div class="admin-modal-backdrop" id="tour-preview-modal">
+        <div class="admin-modal-card" style="max-width:760px;">
+            <div class="modal-header">
+                <h3 class="modal-title"><i class="far fa-eye" style="color:var(--primary); margin-right:8px;"></i> Customer Website Preview</h3>
+                <button type="button" class="modal-close-btn" onclick="window.sptgTours.closePreviewModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="tour-preview-content"></div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="admin-toast-container"></div>
+
+    <!-- Core Scripts -->
+    <script src="../js/data.js"></script>
+    <script src="../js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/tours.js"></script>
+    <script src="js/gallery.js"></script>
+    <script src="js/captions.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
