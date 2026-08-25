@@ -22,6 +22,7 @@
 
     // Default Demo Administrator Credentials
     const VALID_CREDENTIALS = [
+        { email: 'admin@savarparadise.com', username: 'admin', password: 'MR.Sarkar007', name: 'Agency Administrator', role: 'Super Admin' },
         { email: 'admin@savarparadise.com', username: 'admin', password: 'admin123', name: 'Agency Administrator', role: 'Super Admin' }
     ];
 

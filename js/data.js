@@ -48,7 +48,7 @@ const agencyInfo = {
     email: "info@savarparadise.com",
     address: "Savar City Centre (Level 4), Savar Bus Stand, Dhaka - 1340, Bangladesh",
     officeHours: "Saturday – Thursday: 10:00 AM – 09:00 PM (Friday Closed / Online Support Active)",
-    
+
     // Social Media Links (Replace with real URLs when available)
     socialLinks: {
         facebook: "https://facebook.com/#savarparadise",
@@ -140,7 +140,7 @@ const tours = [
         meetingPoint: "Savar Bus Stand / Gabtoli / Arambagh Counter, Dhaka",
 
         description: "Escape the bustling city life and immerse yourself in the soothing waves of the world's longest natural sea beach. Experience a breathtaking sunset on the golden sands of Laboni Point, cruise down the picturesque Marine Drive road between azure ocean waves and green hills, and enjoy authentic seafood with fellow travelers in complete comfort and safety.",
-        
+
         highlights: [
             "World's longest natural sea beach exploration",
             "Scenic Marine Drive open-roof Chander Gari cruise",
@@ -273,7 +273,7 @@ const tours = [
         meetingPoint: "Savar Bus Stand / Gabtoli, Dhaka",
 
         description: "Wake up literally surrounded by floating white clouds outside your bedroom balcony! Sajek Valley, known as the Queen of Hills in Bangladesh, offers dramatic mountainous horizons, lush greenery, serene indigenous villages, vibrant star-filled skies, and the legendary Khagrachari mysterious Alutila Cave.",
-        
+
         highlights: [
             "Unmatched Cloud-touching sunrise from Konglak & Helipad points",
             "Authentic Bamboo Chicken & Mountain BBQ Dinner under the stars",
@@ -405,7 +405,7 @@ const tours = [
         meetingPoint: "Savar Bus Stand / Gabtoli, Dhaka",
 
         description: "An ultimate adrenaline and nature lover's dream! Stand high above the clouds at Nilgiri resort, gaze down at the serpentine Sangu River from Nilachal, boat across the crystal turquoise gorges of Tindu, and trek to the magnificent Nafakhum—the 'Niagara of Bangladesh'.",
-        
+
         highlights: [
             "Mesmerizing cloud sea and 360° hill panoramic view from Nilgiri",
             "Boating through colossal rock formations at Tindu & Boro Pathor",
@@ -534,7 +534,7 @@ const tours = [
         meetingPoint: "Savar Bus Stand / Gabtoli, Dhaka",
 
         description: "Immerse yourself in the serene greenery of Bangladesh's Amazon—the Ratargul Freshwater Swamp Forest. Marvel at the cascading mountain springs where the Meghalaya hills meet Bangladesh at Bisnakhandi, and walk through the sprawling tea estates and crystal waters of Jaflong.",
-        
+
         highlights: [
             "Country boat ride inside the dense canopy of Ratargul Swamp Forest",
             "Breathtaking mountain spring streams and crystal waters at Bisnakhandi",
@@ -651,7 +651,7 @@ const tours = [
         meetingPoint: "Savar Bus Stand / Gabtoli / Uttara, Dhaka",
 
         description: "Recharge your mind in the calming green carpet of Sreemangal—the Tea Capital of Bangladesh. Walk under towering rainforest canopies at Lawachara National Park in search of rare hoolock gibbons, cruise along the lotus-covered Madhabpur Lake, and taste the famous 7-layer tea.",
-        
+
         highlights: [
             "Endless rolling green tea gardens & photo sessions in traditional tea-picker attire",
             "Guided wildlife canopy trail inside Lawachara National Park",
@@ -768,7 +768,7 @@ const tours = [
         meetingPoint: "Savar Bus Stand / Gabtoli, Dhaka",
 
         description: "Sail deep into the world's largest mangrove forest and UNESCO World Heritage site. Cruise along silent winding creeks, spot spotted deer, salt-water crocodiles, rare kingfishers, and the legendary Royal Bengal Tiger while accompanied by armed forest guards and naturalist guides.",
-        
+
         highlights: [
             "3-Day luxury ship cruise through deep Sundarbans core zones",
             "Silent morning wooden boat canal cruise for wildlife spotting",
@@ -892,7 +892,7 @@ const tours = [
         meetingPoint: "Savar Bus Stand / Gabtoli, Dhaka",
 
         description: "Experience the crystal turquoise waters and white corals of Bangladesh's only coral island. Cycle around the tranquil island, watch millions of stars on the beach at night, visit the untouched beauty of Chhera Dwip, and feast on fresh grilled lobster and coral fish.",
-        
+
         highlights: [
             "Sea cruise through Naf River and Bay of Bengal with sea gulls",
             "Chhera Dwip coral reef exploration by wooden speed boat",
@@ -1018,7 +1018,7 @@ const tours = [
         meetingPoint: "Savar Bus Stand / Gabtoli, Dhaka",
 
         description: "Float across the boundless emerald waters of Tanguar Haor—a Ramsar site where Meghalaya hills paint the horizon. Experience living in a wooden luxury houseboat, swim in the crystal waters of Niladri Lake (Shahid Siraj Lake), stroll through the massive Shimul Bagan, and explore the rushing streams of Jadukata River.",
-        
+
         highlights: [
             "Full 2 days houseboat cruise living directly on the water",
             "Swimming with life jackets in the crystal blue waters of Niladri Lake",
@@ -1218,13 +1218,13 @@ const translations = {
         navAbout: "About Us",
         navContact: "Contact",
         navBookNow: "Book Now",
-        
+
         heroSubtitle: "TOURS & TRAVELS",
         heroTagline: "Discover. Explore. Experience.",
         heroDesc: "Embark on extraordinary adventures across Bangladesh. Professional tour management, transparent pricing, and unforgettable memories.",
         heroExploreBtn: "Explore Tours",
         heroContactBtn: "Contact Us",
-        
+
         searchPlaceholder: "Search tours by name, destination, category, or budget...",
         filterAll: "All",
         filterDestination: "Destination",
@@ -1235,13 +1235,13 @@ const translations = {
         sortPriceHigh: "Price: High to Low",
         sortDate: "Date: Nearest First",
         sortPopular: "Most Popular",
-        
+
         featuredTitle: "Featured Tour Packages",
         featuredSubtitle: "Handpicked premium travel experiences designed for your relaxation and adventure.",
-        
+
         allToursTitle: "All Tour Packages",
         allToursSubtitle: "Browse our complete catalog of scheduled and customized holiday trips.",
-        
+
         upcomingTitle: "Upcoming Tours & Departure Countdowns",
         upcomingSubtitle: "Reserve your seat early before packages sell out!",
         countdownDays: "Days",
@@ -1249,14 +1249,14 @@ const translations = {
         countdownMins: "Mins",
         countdownSecs: "Secs",
         tourStarted: "Tour In Progress",
-        
+
         viewDetails: "View Details",
         bookThisTour: "Book This Tour",
         startingFrom: "Starting From",
         durationLabel: "Duration",
         dateLabel: "Tour Date",
         seatsLeft: "Seats Left",
-        
+
         modalOverview: "Tour Overview",
         modalHighlights: "Package Highlights",
         modalIncludes: "Package Includes",
@@ -1269,36 +1269,36 @@ const translations = {
         modalCopyCaptionHashtags: "📋 Copy Caption + Hashtags",
         modalImportantNotes: "Important Notes & Guidelines",
         modalMeetingPoint: "Meeting & Boarding Point",
-        
+
         galleryTitle: "Tour Moments & Photo Album",
         gallerySubtitle: "Real memories captured from our happy traveler groups across Bangladesh.",
-        
+
         aboutTitle: "About Savar Paradise",
         aboutSubtitle: "Passionate about creating safe, joyful, and authentic travel experiences.",
-        
+
         statsTitle: "Our Journey In Numbers",
-        
+
         contactTitle: "Get In Touch & Book",
         contactSubtitle: "Ready to plan your next escape? Reach out to our friendly travel team anytime.",
         contactOffice: "Our Savar Office",
         contactPhone: "Call Us Anytime",
         contactWhatsApp: "WhatsApp Support",
         contactEmail: "Email Inquiries",
-        
+
         formName: "Your Full Name",
         formPhone: "Your Phone / WhatsApp Number",
         formTour: "Select Tour of Interest",
         formPersons: "Number of Travelers",
         formMessage: "Additional Questions / Special Requests",
         formSubmit: "Send Booking Inquiry",
-        
+
         noToursFound: "No tours found matching your search. Try adjusting your filters or search keywords!",
         resetFilters: "Reset All Filters",
-        
+
         toastCopied: "✓ Promotional caption copied to clipboard!",
         toastFormSuccess: "✓ Thank you! Your booking inquiry has been received. Our team will contact you shortly.",
         toastLinkCopied: "✓ Link copied to clipboard!",
-        
+
         footerRights: "All Rights Reserved."
     },
 
@@ -1310,13 +1310,13 @@ const translations = {
         navAbout: "আমাদের সম্পর্কে",
         navContact: "যোগাযোগ",
         navBookNow: "বুকিং করুন",
-        
+
         heroSubtitle: "ট্যুরস অ্যান্ড ট্রাভেলস",
         heroTagline: "আবিষ্কার করুন। ঘুরে দেখুন। অভিজ্ঞতা নিন।",
         heroDesc: "বাংলাদেশের আনাচে-কানাচে অসাধারণ ভ্রমণের অভিজ্ঞতা নিন সাভার প্যারাডাইসের সাথে। নিরাপদ ব্যবস্থাপনা, সাশ্রয়ী বাজেট ও চিরস্মরণীয় স্মৃতি।",
         heroExploreBtn: "ট্যুরসমূহ দেখুন",
         heroContactBtn: "যোগাযোগ করুন",
-        
+
         searchPlaceholder: "ট্যুরের নাম, গন্তব্য, ক্যাটাগরি বা বাজেট দিয়ে খুঁজুন...",
         filterAll: "সকল",
         filterDestination: "গন্তব্য",
@@ -1327,13 +1327,13 @@ const translations = {
         sortPriceHigh: "মূল্য: বেশি থেকে কম",
         sortDate: "তারিখ: নিকটবর্তী",
         sortPopular: "জনপ্রিয় ট্যুর",
-        
+
         featuredTitle: "জনপ্রিয় ট্যুর প্যাকেজসমূহ",
         featuredSubtitle: "আপনার অবকাশ ও অ্যাডভেঞ্চারের জন্য বিশেষভাবে সাজানো প্রিমিয়াম ট্যুর প্যাকেজ।",
-        
+
         allToursTitle: "সকল ট্যুর প্যাকেজ",
         allToursSubtitle: "আমাদের সকল নির্ধারিত ও কাস্টমাইজড ভ্রমণ প্যাকেজ থেকে বেছে নিন।",
-        
+
         upcomingTitle: "আসন্ন ট্যুর ও কাউন্টডাউন",
         upcomingSubtitle: "সিট শেষ হওয়ার আগেই আপনার বুকিং কনফার্ম করুন!",
         countdownDays: "দিন",
@@ -1341,14 +1341,14 @@ const translations = {
         countdownMins: "মিনিট",
         countdownSecs: "সেকেন্ড",
         tourStarted: "ট্যুর চলমান",
-        
+
         viewDetails: "বিস্তারিত দেখুন",
         bookThisTour: "ট্যুর বুক করুন",
         startingFrom: "প্যাকেজ মূল্য",
         durationLabel: "সময়কাল",
         dateLabel: "ট্যুর তারিখ",
         seatsLeft: "সিট বাকি",
-        
+
         modalOverview: "ট্যুর বিবরণ",
         modalHighlights: "প্যাকেজ হাইলাইটস",
         modalIncludes: "প্যাকেজে যা যা থাকছে",
@@ -1361,36 +1361,36 @@ const translations = {
         modalCopyCaptionHashtags: "📋 ক্যাপশন + হ্যাশট্যাগ কপি করুন",
         modalImportantNotes: "জরুরি নির্দেশনাবলী ও শর্তাবলী",
         modalMeetingPoint: "যাত্রা শুরুর স্থান ও সময়",
-        
+
         galleryTitle: "ভ্রমণের চমৎকার মুহূর্তসমূহ",
         gallerySubtitle: "আমাদের সাথে ঘুরে আসা বিভিন্ন ট্যুরের স্মরণীয় ছবির সংগ্রহশালা।",
-        
+
         aboutTitle: "সাভার প্যারাডাইস পরিচিতি",
         aboutSubtitle: "নিরাপদ, আনন্দময় ও সুশৃঙ্খল ভ্রমণের প্রতিশ্রুতি নিয়ে আমরা কাজ করছি।",
-        
+
         statsTitle: "পরিসংখ্যানে আমাদের সাফল্য",
-        
+
         contactTitle: "যোগাযোগ ও বুকিং",
         contactSubtitle: "যেকোনো ট্যুর বুকিং বা তথ্যের জন্য নির্দ্বিধায় আমাদের সাথে যোগাযোগ করুন।",
         contactOffice: "সাভার অফিস ঠিকানা",
         contactPhone: "সরাসরি কল করুন",
         contactWhatsApp: "হোয়াটসঅ্যাপ সাপোর্ট",
         contactEmail: "ইমেইল যোগাযোগ",
-        
+
         formName: "আপনার পূর্ণ নাম",
         formPhone: "মোবাইল / হোয়াটসঅ্যাপ নম্বর",
         formTour: "আগ্রহী ট্যুর নির্বাচন করুন",
         formPersons: "যাত্রী সংখ্যা",
         formMessage: "আপনার কোনো প্রশ্ন বা বিশেষ অনুরোধ",
         formSubmit: "বুকিং ইনকোয়ারি পাঠান",
-        
+
         noToursFound: "দুঃখিত! আপনার খোঁজের সাথে কোনো ট্যুর মিলছে না। ফিল্টার পরিবর্তন করে আবার চেষ্টা করুন।",
         resetFilters: "সব ফিল্টার রিসেট করুন",
-        
+
         toastCopied: "✓ সোশ্যাল মিডিয়া ক্যাপশন ক্লিপবোর্ডে কপি হয়েছে!",
         toastFormSuccess: "✓ ধন্যবাদ! আপনার তথ্য পেয়েছি। আমাদের টিম দ্রুত আপনার সাথে যোগাযোগ করবে।",
         toastLinkCopied: "✓ লিঙ্ক কপি হয়েছে!",
-        
+
         footerRights: "সর্বস্বত্ব সংরক্ষিত।"
     }
 };
