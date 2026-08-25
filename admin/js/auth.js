@@ -1,16 +1,4 @@
-/**
- * ==============================================================================
- * SAVAR PARADISE TOURS & TRAVELS — ADMIN AUTHENTICATION SERVICE
- * ==============================================================================
- * 
- * ⚠️ IMPORTANT SECURITY NOTICE:
- * ------------------------------------------------------------------------------
- * This frontend-only session manager is intended for demo / development use.
- * In a commercial production environment, authentication MUST be validated
- * on a secure server using HTTPS, password hashing (e.g. bcrypt/argon2),
- * and secure HTTP-only cookies / JWT tokens.
- * ==============================================================================
- */
+
 
 (function(window) {
     'use strict';
@@ -22,8 +10,8 @@
 
     // Default Demo Administrator Credentials
     const VALID_CREDENTIALS = [
-        { email: 'admin@savarparadise.com', username: 'admin', password: 'MR.Sarkar007', name: 'Agency Administrator', role: 'Super Admin' },
-        { email: 'admin@savarparadise.com', username: 'admin', password: 'admin123', name: 'Agency Administrator', role: 'Super Admin' }
+        { email: 'mrsarkar@gmail.com', username: 'mrsarkar', password: 'MR.Sarkar007', name: 'Agency Administrator', role: 'Super Admin' },
+        //{ email: 'admin@savarparadise.com', username: 'admin', password: 'admin123', name: 'Agency Administrator', role: 'Super Admin' }
     ];
 
     class AuthService {
