@@ -1,20 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Admin Login | Savar Paradise Tours &amp; Travels</title>
     <link rel="icon" type="image/png" href="../images/logo.png" />
-    
+
     <!-- Google Fonts & Font Awesome Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap"
+        rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
     <!-- Login CSS -->
     <link rel="stylesheet" href="css/login.css" />
 </head>
+
 <body>
 
     <div class="login-card">
@@ -35,7 +39,8 @@
                 <label for="admin-email" class="form-label">Email or Username</label>
                 <div class="input-icon-wrap">
                     <i class="fas fa-user input-icon"></i>
-                    <input type="text" id="admin-email" class="form-input" required placeholder="admin@savarparadise.com" autocomplete="username" />
+                    <input type="text" id="admin-email" class="form-input" required
+                        placeholder="admin@savarparadise.com" autocomplete="username" />
                 </div>
             </div>
 
@@ -43,7 +48,8 @@
                 <label for="admin-password" class="form-label">Password</label>
                 <div class="input-icon-wrap">
                     <i class="fas fa-lock input-icon"></i>
-                    <input type="password" id="admin-password" class="form-input" required placeholder="••••••••" autocomplete="current-password" />
+                    <input type="password" id="admin-password" class="form-input" required placeholder="••••••••"
+                        autocomplete="current-password" />
                 </div>
             </div>
 
@@ -60,12 +66,6 @@
             </button>
         </form>
 
-        <div class="demo-credentials-box">
-            <div>🔑 <strong>Demo Access Credentials:</strong></div>
-            <div style="margin-top: 4px;">User: <code>admin</code> or <code>admin@savarparadise.com</code></div>
-            <div>Password: <code>admin123</code></div>
-            <span class="demo-quick-btn" id="btn-fill-demo">Click here to auto-fill credentials</span>
-        </div>
 
         <a href="../index.html" class="back-to-site">
             <i class="fas fa-arrow-left"></i> Back to Public Website
@@ -89,13 +89,8 @@
             const alertText = document.getElementById('login-alert-text');
             const fillDemoBtn = document.getElementById('btn-fill-demo');
 
-            // Quick Auto-fill button
-            if (fillDemoBtn) {
-                fillDemoBtn.addEventListener('click', () => {
-                    document.getElementById('admin-email').value = 'admin@savarparadise.com';
-                    document.getElementById('admin-password').value = 'admin123';
-                });
-            }
+
+
 
             // Handle Login Submission
             if (loginForm) {
@@ -119,4 +114,5 @@
         });
     </script>
 </body>
+
 </html>
